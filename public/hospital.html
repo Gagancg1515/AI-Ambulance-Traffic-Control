@@ -1,0 +1,543 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Ambulance Management</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#eef3f8;color:#172033}
+header{background:#10182b;color:white;padding:22px 30px;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:28px}
+.connected{background:#159447;padding:10px 18px;border-radius:20px}
+.container{padding:25px;max-width:1200px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:white;border-radius:16px;padding:22px;box-shadow:0 4px 15px #0001}
+.card h3{margin-top:0;color:#61708a}
+.value{font-size:28px;font-weight:bold;margin-top:8px}
+.emergency{color:#d92323}
+.normal{color:#159447}
+.section{margin-top:22px}
+.status{padding:8px 14px;border-radius:20px;display:inline-block;font-weight:bold}
+.green{background:#d9f7e5;color:#11733b}
+.red{background:#ffe0e0;color:#b21d1d}
+table{width:100%;border-collapse:collapse;background:white;border-radius:15px;overflow:hidden}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #eee}
+th{background:#172033;color:white}
+button{border:0;padding:12px 18px;border-radius:8px;background:#d92323;color:white;font-weight:bold;cursor:pointer}
+#log{max-height:180px;overflow:auto;background:#10182b;color:#d8e3f5;padding:15px;border-radius:10px}
+</style>
+</head>
+
+<body>
+<header>
+<div>
+<h1>🏥 Hospital Ambulance Management</h1>
+<div>Live Emergency Ambulance Monitoring System</div>
+</div>
+<div id="connection" class="connected">● Connected</div>
+</header>
+
+<div class="container">
+
+<div class="grid">
+<div class="card">
+<h3>Ambulance</h3>
+<div class="value" id="ambulanceId">AMB-001</div>
+</div>
+
+<div class="card">
+<h3>Emergency Status</h3>
+<div class="value emergency" id="emergencyStatus">ACTIVE</div>
+</div>
+
+<div class="card">
+<h3>Ambulance Speed</h3>
+<div class="value"><span id="speed">0</span> km/h</div>
+</div>
+
+<div class="card">
+<h3>Ambulance Direction</h3>
+<div class="value" id="direction">North</div>
+</div>
+
+<div class="card">
+<h3>Latitude</h3>
+<div class="value" id="latitude">--</div>
+</div>
+
+<div class="card">
+<h3>Longitude</h3>
+<div class="value" id="longitude">--</div>
+</div>
+
+<div class="card">
+<h3>Sensor</h3>
+<div class="value" id="sensor">WAITING</div>
+</div>
+
+<div class="card">
+<h3>Priority Signal</h3>
+<div class="value" id="prioritySignal">NONE</div>
+</div>
+</div>
+
+<div class="section card">
+<h2>🚑 Live Ambulance Status</h2>
+<p>Status updates automatically from the Node.js server.</p>
+<div id="liveStatus" class="status green">Waiting for live data...</div>
+</div>
+
+<div class="section card">
+<h2>👤 Emergency Patient</h2>
+<div class="grid">
+<div>
+<strong>Patient Name</strong>
+<p id="patientName">Emergency Patient</p>
+</div>
+<div>
+<strong>Patient ID</strong>
+<p id="patientId">PAT-001</p>
+</div>
+<div>
+<strong>Emergency Type</strong>
+<p id="patientEmergency">Emergency</p>
+</div>
+<div>
+<strong>Destination Hospital</strong>
+<p id="hospitalName">Hospital Management</p>
+</div>
+</div>
+</div>
+
+<div class="section card">
+<h2>🚦 Traffic Signal Priority</h2>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Name</th>
+<th>Distance</th>
+<th>Status</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody id="signals">
+<tr><td colspan="5">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section card">
+<h2>📱 Patient Communication</h2>
+<p>Send the live ambulance status directly to the emergency patient or attendant.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px">
+
+<div>
+<label><strong>Patient Name</strong></label>
+<input id="notifyPatientName" type="text" value="Emergency Patient"
+style="width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;">
+</div>
+
+<div>
+<label><strong>SMS Number</strong></label>
+<input id="notifySmsNumber" type="tel" placeholder="+91XXXXXXXXXX"
+style="width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;">
+</div>
+
+<div>
+<label><strong>WhatsApp Number</strong></label>
+<input id="notifyWhatsappNumber" type="tel" placeholder="+91XXXXXXXXXX"
+style="width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;">
+</div>
+
+</div>
+
+<div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+
+<button onclick="sendPatientSMS()"
+style="background:#2563eb;">
+📱 Send SMS
+</button>
+
+<button onclick="sendPatientWhatsApp()"
+style="background:#159447;">
+💬 Send WhatsApp
+</button>
+
+</div>
+
+<p style="margin-top:18px;">
+<strong>Notification Status:</strong>
+<span id="notificationStatus">Ready</span>
+</p>
+
+<p>Live status: <span id="communicationStatus">Ready</span></p>
+<p><strong>Live status:</strong> <span id="communicationStatus">Ready</span></p>
+</div>
+
+<div class="section card">
+<h2>📋 System Log</h2>
+<div id="log">Hospital dashboard starting...</div>
+</div>
+
+</div>
+
+<script src="/socket.io/socket.io.js">
+// ============================================================
+// PATIENT SMS / WHATSAPP NOTIFICATIONS
+// ============================================================
+
+function createPatientMessage() {
+
+    const patientName =
+        document.getElementById("notifyPatientName").value || "Emergency Patient";
+
+    const ambulanceId =
+        document.getElementById("ambulanceId").textContent;
+
+    const status =
+        document.getElementById("emergencyStatus").textContent;
+
+    const speed =
+        document.getElementById("speed").textContent;
+
+    const direction =
+        document.getElementById("direction").textContent;
+
+    const latitude =
+        document.getElementById("latitude").textContent;
+
+    const longitude =
+        document.getElementById("longitude").textContent;
+
+    const prioritySignal =
+        document.getElementById("prioritySignal").textContent;
+
+    return "Emergency Update for " + patientName +
+        ": Ambulance " + ambulanceId +
+        " is currently " + status +
+        ". Speed: " + speed + " km/h." +
+        " Direction: " + direction +
+        ". Location: " + latitude + ", " + longitude +
+        ". Priority Signal: " + prioritySignal +
+        ". Hospital Ambulance Traffic Control System.";
+}
+
+
+async function sendPatientSMS() {
+
+    const phone =
+        document.getElementById("notifySmsNumber").value.trim();
+
+    const status =
+        document.getElementById("notificationStatus");
+
+    if (!phone) {
+        status.textContent = "Please enter the SMS number.";
+        return;
+    }
+
+    status.textContent = "Sending SMS...";
+
+    try {
+
+        const response = await fetch("/api/notify/sms", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                to: phone,
+                message: createPatientMessage()
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            status.textContent = "SMS sent successfully.";
+            log("SMS notification sent to patient.");
+        } else {
+            status.textContent = "SMS failed: " + result.message;
+            log("SMS failed.");
+        }
+
+    } catch (error) {
+
+        status.textContent = "SMS error: " + error.message;
+        log("SMS connection error.");
+    }
+}
+
+
+async function sendPatientWhatsApp() {
+
+    const phone =
+        document.getElementById("notifyWhatsappNumber").value.trim();
+
+    const status =
+        document.getElementById("notificationStatus");
+
+    if (!phone) {
+        status.textContent = "Please enter the WhatsApp number.";
+        return;
+    }
+
+    status.textContent = "Sending WhatsApp message...";
+
+    try {
+
+        const response = await fetch("/api/notify/whatsapp", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                to: phone,
+                message: createPatientMessage()
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            status.textContent = "WhatsApp message sent successfully.";
+            log("WhatsApp notification sent to patient.");
+        } else {
+            status.textContent = "WhatsApp failed: " + result.message;
+            log("WhatsApp message failed.");
+        }
+
+    } catch (error) {
+
+        status.textContent = "WhatsApp error: " + error.message;
+        log("WhatsApp connection error.");
+    }
+}
+
+</script>
+<script>
+const socket = io();
+
+const logBox = document.getElementById("log");
+
+function log(message){
+    const time = new Date().toLocaleTimeString();
+    logBox.innerHTML = "[" + time + "] " + message + "<br>" + logBox.innerHTML;
+}
+
+function updateDashboard(data){
+    if(!data) return;
+
+    const ambulance = data.ambulance || {};
+    const signals = data.signals || [];
+
+    document.getElementById("ambulanceId").textContent = ambulance.id || "AMB-001";
+    document.getElementById("speed").textContent = ambulance.speed ?? 0;
+    document.getElementById("direction").textContent = ambulance.direction || "--";
+    document.getElementById("latitude").textContent = ambulance.latitude ?? "--";
+    document.getElementById("longitude").textContent = ambulance.longitude ?? "--";
+
+    const emergency = ambulance.emergency === true;
+
+    document.getElementById("emergencyStatus").textContent =
+        emergency ? "ACTIVE" : "NORMAL";
+
+    document.getElementById("emergencyStatus").className =
+        emergency ? "value emergency" : "value normal";
+
+    document.getElementById("liveStatus").textContent =
+        emergency ? "🚨 EMERGENCY ACTIVE" : "Normal Operation";
+
+    document.getElementById("liveStatus").className =
+        emergency ? "status red" : "status green";
+
+    document.getElementById("sensor").textContent =
+        ambulance.sensorDetected ? "DETECTED" : "WAITING";
+
+    document.getElementById("prioritySignal").textContent =
+        data.prioritySignal || "NONE";
+
+    const table = document.getElementById("signals");
+
+    if(signals.length === 0){
+        table.innerHTML = "<tr><td colspan='5'>No traffic signals</td></tr>";
+    }else{
+        table.innerHTML = signals.map(signal => `
+        <tr>
+            <td>${signal.id}</td>
+            <td>${signal.name}</td>
+            <td>${signal.distanceKm} km</td>
+            <td>
+                <span class="status ${signal.priority ? "green" : "red"}">
+                    ${signal.trafficStatus || signal.status}
+                </span>
+            </td>
+            <td>${signal.priority ? "YES" : "NO"}</td>
+        </tr>
+        `).join("");
+    }
+
+    log(
+        emergency
+        ? "Emergency ambulance detected. Hospital tracking ACTIVE."
+        : "Ambulance operating normally."
+    );
+}
+
+socket.on("connect", () => {
+    document.getElementById("connection").textContent = "● Connected";
+    log("Hospital connected to ambulance server.");
+});
+
+socket.on("disconnect", () => {
+    document.getElementById("connection").textContent = "● Disconnected";
+    log("Connection to ambulance server lost.");
+});
+
+socket.on("systemUpdate", data => {
+    updateDashboard(data);
+});
+
+fetch("/api/status")
+.then(response => response.json())
+.then(data => updateDashboard(data))
+.catch(error => log("Unable to load ambulance status."));
+
+// ============================================================
+// PATIENT SMS / WHATSAPP NOTIFICATIONS
+// ============================================================
+
+function createPatientMessage() {
+
+    const patientName =
+        document.getElementById("notifyPatientName").value || "Emergency Patient";
+
+    const ambulanceId =
+        document.getElementById("ambulanceId").textContent;
+
+    const status =
+        document.getElementById("emergencyStatus").textContent;
+
+    const speed =
+        document.getElementById("speed").textContent;
+
+    const direction =
+        document.getElementById("direction").textContent;
+
+    const latitude =
+        document.getElementById("latitude").textContent;
+
+    const longitude =
+        document.getElementById("longitude").textContent;
+
+    const prioritySignal =
+        document.getElementById("prioritySignal").textContent;
+
+    return "Emergency Update for " + patientName +
+        ": Ambulance " + ambulanceId +
+        " is currently " + status +
+        ". Speed: " + speed + " km/h." +
+        " Direction: " + direction +
+        ". Location: " + latitude + ", " + longitude +
+        ". Priority Signal: " + prioritySignal +
+        ". Hospital Ambulance Traffic Control System.";
+}
+
+
+async function sendPatientSMS() {
+
+    const phone =
+        document.getElementById("notifySmsNumber").value.trim();
+
+    const status =
+        document.getElementById("notificationStatus");
+
+    if (!phone) {
+        status.textContent = "Please enter the SMS number.";
+        return;
+    }
+
+    status.textContent = "Sending SMS...";
+
+    try {
+
+        const response = await fetch("/api/notify/sms", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                to: phone,
+                message: createPatientMessage()
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            status.textContent = "SMS sent successfully.";
+            log("SMS notification sent to patient.");
+        } else {
+            status.textContent = "SMS failed: " + result.message;
+            log("SMS failed.");
+        }
+
+    } catch (error) {
+
+        status.textContent = "SMS error: " + error.message;
+        log("SMS connection error.");
+    }
+}
+
+
+async function sendPatientWhatsApp() {
+
+    const phone =
+        document.getElementById("notifyWhatsappNumber").value.trim();
+
+    const status =
+        document.getElementById("notificationStatus");
+
+    if (!phone) {
+        status.textContent = "Please enter the WhatsApp number.";
+        return;
+    }
+
+    status.textContent = "Sending WhatsApp message...";
+
+    try {
+
+        const response = await fetch("/api/notify/whatsapp", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                to: phone,
+                message: createPatientMessage()
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            status.textContent = "WhatsApp message sent successfully.";
+            log("WhatsApp notification sent to patient.");
+        } else {
+            status.textContent = "WhatsApp failed: " + result.message;
+            log("WhatsApp message failed.");
+        }
+
+    } catch (error) {
+
+        status.textContent = "WhatsApp error: " + error.message;
+        log("WhatsApp connection error.");
+    }
+}
+
+</script>
+</body>
+</html>
+

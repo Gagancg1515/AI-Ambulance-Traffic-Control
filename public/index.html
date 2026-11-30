@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Ambulance Traffic Control System
+    </title>
+
+    <!-- Leaflet Map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Project CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+
+        <div class="logo">
+            🚑
+        </div>
+
+        <div>
+
+            <h1>
+                Ambulance Traffic Control
+            </h1>
+
+            <p>
+                Smart Emergency Traffic Management System
+            </p>
+
+        </div>
+
+    </div>
+
+    <div
+        id="connectionStatus"
+        class="connection offline"
+    >
+        ● Connecting...
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- ================================================= -->
+    <!-- TOP STATUS -->
+    <!-- ================================================= -->
+
+    <section class="status-grid">
+
+        <div class="status-card">
+
+            <span class="status-icon">
+                🚑
+            </span>
+
+            <div>
+
+                <p>
+                    Ambulance
+                </p>
+
+                <h2 id="ambulanceId">
+                    AMB-001
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="status-card">
+
+            <span class="status-icon">
+                📡
+            </span>
+
+            <div>
+
+                <p>
+                    Sensor
+                </p>
+
+                <h2 id="sensorStatus">
+                    WAITING
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="status-card">
+
+            <span class="status-icon">
+                📏
+            </span>
+
+            <div>
+
+                <p>
+                    Detection Range
+                </p>
+
+                <h2>
+                    1.5 KM
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="status-card">
+
+            <span class="status-icon">
+                🚦
+            </span>
+
+            <div>
+
+                <p>
+                    Priority Signals
+                </p>
+
+                <h2 id="priorityCount">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ================================================= -->
+
+    <section class="main-grid">
+
+
+        <!-- MAP -->
+
+        <div class="panel map-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        📍 Live Ambulance Tracking
+                    </h2>
+
+                    <p>
+                        1.5 km emergency detection zone
+                    </p>
+
+                </div>
+
+                <span
+                    id="emergencyBadge"
+                    class="badge emergency"
+                >
+                    EMERGENCY ACTIVE
+                </span>
+
+            </div>
+
+            <div id="map"></div>
+
+        </div>
+
+
+        <!-- AMBULANCE INFORMATION -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    🚑 Ambulance Information
+                </h2>
+
+            </div>
+
+
+            <div class="info-list">
+
+                <div class="info-item">
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong id="ambulanceStatus">
+                        ACTIVE
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Speed
+                    </span>
+
+                    <strong>
+                        <span id="ambulanceSpeed">
+                            0
+                        </span>
+                        km/h
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Direction
+                    </span>
+
+                    <strong id="ambulanceDirection">
+                        North
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Latitude
+                    </span>
+
+                    <strong id="latitude">
+                        ---
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        Longitude
+                    </span>
+
+                    <strong id="longitude">
+                        ---
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>
+                        GPS
+                    </span>
+
+                    <strong class="online-text">
+                        ● ONLINE
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="emergencyButton"
+                class="emergency-button"
+                onclick="toggleEmergency()"
+            >
+                🚨 Disable Emergency
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- TRAFFIC SIGNALS -->
+    <!-- ================================================= -->
+
+    <section class="panel signals-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    🚦 Traffic Signal Control
+                </h2>
+
+                <p>
+                    Signals are checked continuously
+                    within the 1.5 km range.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="signalContainer"
+            class="signal-grid"
+        >
+
+            <!-- Signals generated by JavaScript -->
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- HOSPITAL & PATIENT LOCATION -->
+    <!-- ================================================= -->
+
+    <section class="panel hospital-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    🏥 Hospital & Patient Location
+                </h2>
+
+                <p>
+                    Select destination hospital and enter patient location
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div>
+
+                <label>
+                    Patient Location - Latitude
+                </label>
+
+                <input
+                    type="number"
+                    step="0.000001"
+                    id="patientLatitude"
+                    value="12.9710"
+                    placeholder="Enter patient latitude"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Patient Location - Longitude
+                </label>
+
+                <input
+                    type="number"
+                    step="0.000001"
+                    id="patientLongitude"
+                    value="77.5900"
+                    placeholder="Enter patient longitude"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Patient Address
+                </label>
+
+                <input
+                    type="text"
+                    id="patientAddress"
+                    value="Emergency Location"
+                    placeholder="Enter patient address"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Hospital Type
+                </label>
+
+                <select id="hospitalTypeSelect">
+
+                    <option value="all">
+                        All Hospitals
+                    </option>
+
+                    <option value="local">
+                        Local Hospital
+                    </option>
+
+                    <option value="multi-specialty">
+                        Multi-Specialty Hospital
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label>
+                    Destination Hospital
+                </label>
+
+                <select id="hospitalSelect">
+
+                    <option value="">
+                        Select a hospital...
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="route-info" id="routeInfo">
+
+            <div class="info-item">
+
+                <span>
+                    Distance
+                </span>
+
+                <strong id="routeDistance">
+                    ---
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>
+                    Estimated Time
+                </span>
+
+                <strong id="routeTime">
+                    ---
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>
+                    Route Signals
+                </span>
+
+                <strong id="routeSignals">
+                    ---
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="update-button"
+            onclick="updatePatientLocation()"
+        >
+            📍 Update Patient Location
+        </button>
+
+        <button
+            class="update-button"
+            onclick="changeHospital()"
+        >
+            🏥 Change Destination Hospital
+        </button>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- EMERGENCY CALL RECEIVER -->
+    <!-- ================================================= -->
+
+    <section class="panel emergency-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    🚨 Emergency Call Receiver
+                </h2>
+
+                <p>
+                    Receive emergency calls and auto-assign ambulances
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div>
+
+                <label>
+                    Patient Name
+                </label>
+
+                <input
+                    type="text"
+                    id="emergencyPatientName"
+                    placeholder="Enter patient name"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Patient Phone
+                </label>
+
+                <input
+                    type="tel"
+                    id="emergencyPatientPhone"
+                    placeholder="+1-555-0000"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Emergency Type
+                </label>
+
+                <select id="emergencyType">
+
+                    <option value="">
+                        Select type...
+                    </option>
+
+                    <option value="Heart Attack">
+                        🫀 Heart Attack
+                    </option>
+
+                    <option value="Accident">
+                        🚗 Accident
+                    </option>
+
+                    <option value="Stroke">
+                        🧠 Stroke
+                    </option>
+
+                    <option value="Fracture">
+                        🦴 Fracture
+                    </option>
+
+                    <option value="Burn">
+                        🔥 Burn
+                    </option>
+
+                    <option value="Poisoning">
+                        ☠️ Poisoning
+                    </option>
+
+                    <option value="Drowning">
+                        💧 Drowning
+                    </option>
+
+                    <option value="General">
+                        🏥 General Emergency
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Patient Latitude
+                </label>
+
+                <input
+                    type="number"
+                    step="0.000001"
+                    id="emergencyLatitude"
+                    placeholder="12.9700"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Patient Longitude
+                </label>
+
+                <input
+                    type="number"
+                    step="0.000001"
+                    id="emergencyLongitude"
+                    placeholder="77.5900"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Location Address
+                </label>
+
+                <input
+                    type="text"
+                    id="emergencyAddress"
+                    placeholder="Enter address"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="emergency-info" id="emergencyInfo" style="display: none;">
+
+            <div class="info-item">
+
+                <span>
+                    Nearest Hospital
+                </span>
+
+                <strong id="emergencyNearestHospital">
+                    ---
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>
+                    Nearest Ambulance
+                </span>
+
+                <strong id="emergencyNearestAmbulance">
+                    ---
+                </strong>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <span>
+                    ETA to Patient
+                </span>
+
+                <strong id="emergencyETA">
+                    ---
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="emergency-call-button"
+            onclick="receiveEmergencyCall()"
+        >
+            📞 Receive Emergency Call
+        </button>
+
+        <button
+            class="emergency-call-button"
+            style="background: #7c3aed; margin-left: 10px;"
+            onclick="triggerAutoEmergency()"
+        >
+            🤖 Generate Auto Emergency
+        </button>
+
+        <button
+            class="emergency-call-button"
+            style="background: #059669; margin-left: 10px;"
+            onclick="startAutoEmergencies()"
+        >
+            ▶️ Start Auto (30s)
+        </button>
+
+        <button
+            class="emergency-call-button"
+            style="background: #dc2626; margin-left: 10px;"
+            onclick="stopAutoEmergencies()"
+        >
+            ⏹️ Stop Auto
+        </button>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- ACTIVE EMERGENCIES LIST -->
+    <!-- ================================================= -->
+
+    <section class="panel emergencies-list-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    📋 Active Emergencies
+                </h2>
+
+                <p>
+                    Real-time emergency cases and status
+                </p>
+
+            </div>
+
+            <span id="activeEmergencyCount" class="badge emergency">
+                0 Active
+            </span>
+
+        </div>
+
+
+        <div id="emergenciesContainer" class="emergencies-grid">
+
+            <!-- Emergency cases displayed here -->
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- GPS SIMULATOR -->
+    <!-- ================================================= -->
+
+    <section class="panel simulator">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    🧪 GPS Sensor Simulator
+                </h2>
+
+                <p>
+                    Use this to test the 1.5 km
+                    detection system.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div>
+
+                <label>
+                    Latitude
+                </label>
+
+                <input
+                    type="number"
+                    step="0.000001"
+                    id="simLatitude"
+                    value="12.9710"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Longitude
+                </label>
+
+                <input
+                    type="number"
+                    step="0.000001"
+                    id="simLongitude"
+                    value="77.5900"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Speed (km/h)
+                </label>
+
+                <input
+                    type="number"
+                    id="simSpeed"
+                    value="45"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Direction
+                </label>
+
+                <select id="simDirection">
+
+                    <option>
+                        North
+                    </option>
+
+                    <option>
+                        South
+                    </option>
+
+                    <option>
+                        East
+                    </option>
+
+                    <option>
+                        West
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="update-button"
+            onclick="updateLocation()"
+        >
+            📡 Send GPS Sensor Data
+        </button>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- SYSTEM LOG -->
+    <!-- ================================================= -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+                📋 System Activity
+            </h2>
+
+        </div>
+
+        <div
+            id="systemLog"
+            class="system-log"
+        >
+
+            <div>
+                System starting...
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        🚑 Ambulance Traffic Control System
+    </p>
+
+    <p>
+        Node.js • Express • Socket.IO • GPS • IoT
+    </p>
+
+</footer>
+
+
+<!-- Socket.IO -->
+
+<script src="/socket.io/socket.io.js"></script>
+
+
+<!-- Leaflet -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+
+<!-- Project JavaScript -->
+
+<script src="app.js"></script>
+
+</body>
+
+</html>

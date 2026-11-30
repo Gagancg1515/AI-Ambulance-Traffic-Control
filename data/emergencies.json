@@ -1,0 +1,434 @@
+[
+  {
+    "id": "EMRG-20260831-0001",
+    "patient": {
+      "name": "Rahul Mehta",
+      "phone": "+91-90000-10001"
+    },
+    "emergency": {
+      "type": "Accident",
+      "priority": "CRITICAL",
+      "description": "Two-wheeler accident with suspected leg injury."
+    },
+    "location": {
+      "city": "Bengaluru",
+      "area": "Indiranagar",
+      "latitude": 12.9784,
+      "longitude": 77.6408
+    },
+    "status": "AMBULANCE_DISPATCHED",
+    "createdAt": "2026-08-31T12:15:00+05:30",
+    "updatedAt": "2026-08-31T12:18:00+05:30",
+    "hospital": {
+      "id": "HOSP-BLR-001",
+      "name": "Manipal Hospital, Old Airport Road",
+      "distanceKm": 2.4
+    },
+    "ambulance": {
+      "id": "AMB-BLR-07",
+      "status": "EN_ROUTE",
+      "currentLocation": {
+        "latitude": 12.9729,
+        "longitude": 77.6278
+      },
+      "distanceToPatientKm": 1.1,
+      "etaMinutes": 4
+    },
+    "notification": {
+      "familyNotified": true,
+      "hospitalNotified": true
+    },
+    "source": "USER_REPORTED"
+  },
+  {
+    "id": "EMRG-20260831-0002",
+    "patient": {
+      "name": "Ananya Rao",
+      "phone": "+91-90000-10002"
+    },
+    "emergency": {
+      "type": "Chest Pain",
+      "priority": "HIGH",
+      "description": "Severe chest discomfort and shortness of breath."
+    },
+    "location": {
+      "city": "Mysuru",
+      "area": "Vijayanagar",
+      "latitude": 12.321,
+      "longitude": 76.608
+    },
+    "status": "HOSPITAL_NOTIFIED",
+    "createdAt": "2026-08-31T11:42:00+05:30",
+    "updatedAt": "2026-08-31T11:47:00+05:30",
+    "hospital": {
+      "id": "HOSP-MYS-001",
+      "name": "Apollo BGS Hospitals, Mysuru",
+      "distanceKm": 3.1
+    },
+    "ambulance": {
+      "id": "AMB-MYS-03",
+      "status": "AT_PATIENT_LOCATION",
+      "currentLocation": {
+        "latitude": 12.3214,
+        "longitude": 76.6076
+      },
+      "distanceToPatientKm": 0.1,
+      "etaMinutes": 1
+    },
+    "notification": {
+      "familyNotified": true,
+      "hospitalNotified": true
+    },
+    "source": "USER_REPORTED"
+  },
+  {
+    "id": "EMRG-20260831-0003",
+    "patient": {
+      "name": "Kiran Joshi",
+      "phone": "+91-90000-10003"
+    },
+    "emergency": {
+      "type": "Burn",
+      "priority": "HIGH",
+      "description": "Thermal burn injury requiring emergency assessment."
+    },
+    "location": {
+      "city": "Hubballi",
+      "area": "Gokul Road",
+      "latitude": 15.3647,
+      "longitude": 75.124
+    },
+    "status": "RECEIVED",
+    "createdAt": "2026-08-31T10:55:00+05:30",
+    "updatedAt": "2026-08-31T10:55:00+05:30",
+    "hospital": {
+      "id": "HOSP-HBL-001",
+      "name": "KIMS Hospital, Hubballi",
+      "distanceKm": 4.2
+    },
+    "ambulance": {
+      "id": "AMB-HBL-02",
+      "status": "AVAILABLE",
+      "currentLocation": {
+        "latitude": 15.3702,
+        "longitude": 75.1214
+      },
+      "distanceToPatientKm": 0.8,
+      "etaMinutes": 3
+    },
+    "notification": {
+      "familyNotified": false,
+      "hospitalNotified": false
+    },
+    "source": "USER_REPORTED"
+  },
+  {
+    "id": "EMRG-20260831-0004",
+    "patient": {
+      "name": "Meera Nair",
+      "phone": "+91-90000-10004"
+    },
+    "emergency": {
+      "type": "Breathing Difficulty",
+      "priority": "HIGH",
+      "description": "Sudden breathing difficulty reported at home."
+    },
+    "location": {
+      "city": "Kochi",
+      "area": "Edappally",
+      "latitude": 10.0261,
+      "longitude": 76.3125
+    },
+    "status": "EN_ROUTE",
+    "createdAt": "2026-08-31T09:30:00+05:30",
+    "updatedAt": "2026-08-31T09:34:00+05:30",
+    "hospital": {
+      "id": "HOSP-KOC-001",
+      "name": "Amrita Hospital, Kochi",
+      "distanceKm": 2.8
+    },
+    "ambulance": {
+      "id": "AMB-KOC-05",
+      "status": "EN_ROUTE",
+      "currentLocation": {
+        "latitude": 10.0189,
+        "longitude": 76.3057
+      },
+      "distanceToPatientKm": 1,
+      "etaMinutes": 5
+    },
+    "notification": {
+      "familyNotified": true,
+      "hospitalNotified": true
+    },
+    "source": "USER_REPORTED"
+  },
+  {
+    "id": "EMRG-20260831-0005",
+    "patient": {
+      "name": "Arjun Singh",
+      "phone": "+91-90000-10005"
+    },
+    "emergency": {
+      "type": "Fall Injury",
+      "priority": "MEDIUM",
+      "description": "Fall from stairs with possible shoulder injury."
+    },
+    "location": {
+      "city": "Pune",
+      "area": "Kothrud",
+      "latitude": 18.5074,
+      "longitude": 73.8077
+    },
+    "status": "COMPLETED",
+    "createdAt": "2026-08-31T08:40:00+05:30",
+    "updatedAt": "2026-08-31T09:15:00+05:30",
+    "hospital": {
+      "id": "HOSP-PUN-001",
+      "name": "Deenanath Mangeshkar Hospital, Pune",
+      "distanceKm": 3.7
+    },
+    "ambulance": {
+      "id": "AMB-PUN-04",
+      "status": "AVAILABLE",
+      "currentLocation": {
+        "latitude": 18.5074,
+        "longitude": 73.8077
+      },
+      "distanceToPatientKm": 0,
+      "etaMinutes": 0
+    },
+    "notification": {
+      "familyNotified": true,
+      "hospitalNotified": true
+    },
+    "source": "USER_REPORTED"
+  },
+  {
+    "id": "EMRG-20260831-0006",
+    "patient": {
+      "name": "Sanjay Kumar",
+      "phone": "+91-90000-10006"
+    },
+    "emergency": {
+      "type": "Unconsciousness",
+      "priority": "CRITICAL",
+      "description": "Person found unconscious; immediate medical assistance requested."
+    },
+    "location": {
+      "city": "Hyderabad",
+      "area": "Madhapur",
+      "latitude": 17.4483,
+      "longitude": 78.3915
+    },
+    "status": "AMBULANCE_DISPATCHED",
+    "createdAt": "2026-08-31T13:05:00+05:30",
+    "updatedAt": "2026-08-31T13:07:00+05:30",
+    "hospital": {
+      "id": "HOSP-HYD-001",
+      "name": "CARE Hospitals, HITEC City",
+      "distanceKm": 2.9
+    },
+    "ambulance": {
+      "id": "AMB-HYD-09",
+      "status": "EN_ROUTE",
+      "currentLocation": {
+        "latitude": 17.4542,
+        "longitude": 78.3868
+      },
+      "distanceToPatientKm": 0.9,
+      "etaMinutes": 4
+    },
+    "notification": {
+      "familyNotified": true,
+      "hospitalNotified": true
+    },
+    "source": "EMERGENCY_BUTTON"
+  },
+  {
+    "id": "EMRG-1788187623002",
+    "patientName": "hgdajcd",
+    "patientPhone": "9844342517",
+    "location": {
+      "latitude": 0,
+      "longitude": 0,
+      "address": "Emergency Location"
+    },
+    "emergencyType": "Heart Attack",
+    "description": "",
+    "status": "RECEIVED",
+    "createdAt": "2026-08-31T14:47:03.002Z",
+    "nearestHospital": {
+      "id": "HOSP-MUMBAI-001",
+      "name": "Lilavati Hospital - Mumbai",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "type": "Multi-specialty",
+      "latitude": 19.0176,
+      "longitude": 72.8271,
+      "beds": 650,
+      "emergency": true,
+      "ambulances": 20,
+      "phone": "+91-22-6719-3000",
+      "distanceKm": 8205.19
+    },
+    "nearestAmbulance": {
+      "id": "AMB-001",
+      "latitude": 12.971,
+      "longitude": 77.59,
+      "speed": 45,
+      "direction": "North",
+      "emergency": true,
+      "sensorDetected": true,
+      "status": "ACTIVE",
+      "lastUpdate": "2026-08-31T14:47:01.126Z",
+      "patientLocation": {
+        "latitude": 12.971,
+        "longitude": 77.59,
+        "address": "Emergency Location"
+      },
+      "destinationHospital": "HOSP-001",
+      "route": {
+        "from": {
+          "latitude": 12.971,
+          "longitude": 77.59
+        },
+        "to": {
+          "latitude": 12.975,
+          "longitude": 77.6
+        },
+        "distanceKm": 0,
+        "estimatedTimeMinutes": 0
+      },
+      "distanceKm": 8663.36,
+      "eta": 11551
+    },
+    "assignedAmbulance": "AMB-001",
+    "notificationSent": false
+  },
+  {
+    "id": "EMRG-1788187909628",
+    "patientName": "Neha Sharma",
+    "patientPhone": "+91-8998497896",
+    "location": {
+      "latitude": 28.464445923449347,
+      "longitude": 77.03212560976247,
+      "address": "Gurgaon, India"
+    },
+    "emergencyType": "Appendicitis",
+    "description": "Auto-detected emergency: Appendicitis",
+    "status": "RECEIVED",
+    "createdAt": "2026-08-31T14:51:49.628Z",
+    "nearestHospital": {
+      "id": "HOSP-GURGAON-001",
+      "name": "Max Hospital - Gurgaon",
+      "city": "Gurgaon",
+      "state": "Haryana",
+      "type": "Multi-specialty",
+      "latitude": 28.4595,
+      "longitude": 77.0266,
+      "beds": 480,
+      "emergency": true,
+      "ambulances": 15,
+      "phone": "+91-124-4141-414",
+      "distanceKm": 0.77
+    },
+    "nearestAmbulance": {
+      "id": "AMB-001",
+      "latitude": 12.971,
+      "longitude": 77.59,
+      "speed": 45,
+      "direction": "North",
+      "emergency": true,
+      "sensorDetected": true,
+      "status": "ACTIVE",
+      "lastUpdate": "2026-08-31T14:51:48.121Z",
+      "patientLocation": {
+        "latitude": 0,
+        "longitude": 0,
+        "address": "Emergency Location"
+      },
+      "destinationHospital": "HOSP-MUMBAI-001",
+      "route": {
+        "from": {
+          "latitude": 0,
+          "longitude": 0
+        },
+        "to": {
+          "latitude": 19.0176,
+          "longitude": 72.8271
+        },
+        "distanceKm": 8205.19,
+        "estimatedTimeMinutes": 12308,
+        "hospital": "Lilavati Hospital - Mumbai"
+      },
+      "distanceKm": 1723.76,
+      "eta": 2298
+    },
+    "assignedAmbulance": "AMB-001",
+    "notificationSent": false,
+    "isAutomatic": true
+  },
+  {
+    "id": "EMRG-1788187950630",
+    "patientName": "jbhweubinbwerjngv",
+    "patientPhone": "789895+54546095",
+    "location": {
+      "latitude": 0,
+      "longitude": 0,
+      "address": "Emergency Location"
+    },
+    "emergencyType": "Fracture",
+    "description": "",
+    "status": "RECEIVED",
+    "createdAt": "2026-08-31T14:52:30.630Z",
+    "nearestHospital": {
+      "id": "HOSP-MUMBAI-001",
+      "name": "Lilavati Hospital - Mumbai",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "type": "Multi-specialty",
+      "latitude": 19.0176,
+      "longitude": 72.8271,
+      "beds": 650,
+      "emergency": true,
+      "ambulances": 20,
+      "phone": "+91-22-6719-3000",
+      "distanceKm": 8205.19
+    },
+    "nearestAmbulance": {
+      "id": "AMB-001",
+      "latitude": 12.971,
+      "longitude": 77.59,
+      "speed": 45,
+      "direction": "North",
+      "emergency": true,
+      "sensorDetected": true,
+      "status": "ACTIVE",
+      "lastUpdate": "2026-08-31T14:52:30.263Z",
+      "patientLocation": {
+        "latitude": 28.464445923449347,
+        "longitude": 77.03212560976247,
+        "address": "Gurgaon, India"
+      },
+      "destinationHospital": "HOSP-GURGAON-001",
+      "route": {
+        "from": {
+          "latitude": 28.464445923449347,
+          "longitude": 77.03212560976247
+        },
+        "to": {
+          "latitude": 28.4595,
+          "longitude": 77.0266
+        },
+        "distanceKm": 0.77,
+        "estimatedTimeMinutes": 1,
+        "hospital": "Max Hospital - Gurgaon"
+      },
+      "distanceKm": 8663.36,
+      "eta": 11551
+    },
+    "assignedAmbulance": null,
+    "notificationSent": false
+  }
+]

@@ -1,0 +1,401 @@
+[
+  {
+    "id": "SIG-BLR-001",
+    "name": "MG Road - Brigade Road Junction",
+    "city": "Bengaluru",
+    "area": "MG Road",
+    "latitude": 12.9758,
+    "longitude": 77.6033,
+
+    "normalState": {
+      "phase": "GREEN",
+      "remainingSeconds": 35
+    },
+
+    "currentState": {
+      "phase": "GREEN",
+      "remainingSeconds": 35
+    },
+
+    "cycle": {
+      "greenSeconds": 35,
+      "yellowSeconds": 5,
+      "redSeconds": 40
+    },
+
+    "traffic": {
+      "density": "HIGH",
+      "vehicleCount": 86,
+      "averageSpeedKmph": 18
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-BLR-002",
+    "name": "Indiranagar 100 Feet Road Junction",
+    "city": "Bengaluru",
+    "area": "Indiranagar",
+    "latitude": 12.9784,
+    "longitude": 77.6408,
+
+    "normalState": {
+      "phase": "RED",
+      "remainingSeconds": 42
+    },
+
+    "currentState": {
+      "phase": "RED",
+      "remainingSeconds": 42
+    },
+
+    "cycle": {
+      "greenSeconds": 35,
+      "yellowSeconds": 5,
+      "redSeconds": 42
+    },
+
+    "traffic": {
+      "density": "HIGH",
+      "vehicleCount": 102,
+      "averageSpeedKmph": 14
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-MYS-001",
+    "name": "Bannur Road - Ring Road Junction",
+    "city": "Mysuru",
+    "area": "Vijayanagar",
+    "latitude": 12.321,
+    "longitude": 76.608,
+
+    "normalState": {
+      "phase": "GREEN",
+      "remainingSeconds": 28
+    },
+
+    "currentState": {
+      "phase": "GREEN",
+      "remainingSeconds": 28
+    },
+
+    "cycle": {
+      "greenSeconds": 30,
+      "yellowSeconds": 5,
+      "redSeconds": 35
+    },
+
+    "traffic": {
+      "density": "MEDIUM",
+      "vehicleCount": 54,
+      "averageSpeedKmph": 27
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-MYS-002",
+    "name": "Bengaluru-Mysuru Highway Junction",
+    "city": "Mysuru",
+    "area": "Columbia Asia Junction",
+    "latitude": 12.326,
+    "longitude": 76.615,
+
+    "normalState": {
+      "phase": "RED",
+      "remainingSeconds": 36
+    },
+
+    "currentState": {
+      "phase": "RED",
+      "remainingSeconds": 36
+    },
+
+    "cycle": {
+      "greenSeconds": 32,
+      "yellowSeconds": 5,
+      "redSeconds": 36
+    },
+
+    "traffic": {
+      "density": "HIGH",
+      "vehicleCount": 78,
+      "averageSpeedKmph": 20
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-HBL-001",
+    "name": "Gokul Road Junction",
+    "city": "Hubballi",
+    "area": "Gokul Road",
+    "latitude": 15.3647,
+    "longitude": 75.124,
+
+    "normalState": {
+      "phase": "GREEN",
+      "remainingSeconds": 25
+    },
+
+    "currentState": {
+      "phase": "GREEN",
+      "remainingSeconds": 25
+    },
+
+    "cycle": {
+      "greenSeconds": 30,
+      "yellowSeconds": 5,
+      "redSeconds": 35
+    },
+
+    "traffic": {
+      "density": "MEDIUM",
+      "vehicleCount": 48,
+      "averageSpeedKmph": 24
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-MNG-001",
+    "name": "Mangaluru Kottara Junction",
+    "city": "Mangaluru",
+    "area": "Kottara",
+    "latitude": 12.9141,
+    "longitude": 74.856,
+    
+    "normalState": {
+      "phase": "YELLOW",
+      "remainingSeconds": 5
+    },
+
+    "currentState": {
+      "phase": "YELLOW",
+      "remainingSeconds": 5
+    },
+
+    "cycle": {
+      "greenSeconds": 30,
+      "yellowSeconds": 5,
+      "redSeconds": 40
+    },
+
+    "traffic": {
+      "density": "HIGH",
+      "vehicleCount": 91,
+      "averageSpeedKmph": 16
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-MLR-001",
+    "name": "Hampankatta Junction",
+    "city": "Mangaluru",
+    "area": "Hampankatta",
+    "latitude": 12.8698,
+    "longitude": 74.842,
+    
+    "normalState": {
+      "phase": "RED",
+      "remainingSeconds": 38
+    },
+
+    "currentState": {
+      "phase": "RED",
+      "remainingSeconds": 38
+    },
+
+    "cycle": {
+      "greenSeconds": 30,
+      "yellowSeconds": 5,
+      "redSeconds": 38
+    },
+
+    "traffic": {
+      "density": "MEDIUM",
+      "vehicleCount": 61,
+      "averageSpeedKmph": 22
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-BLR-003",
+    "name": "Silk Board Junction",
+    "city": "Bengaluru",
+    "area": "Silk Board",
+    "latitude": 12.9176,
+    "longitude": 77.6228,
+
+    "normalState": {
+      "phase": "RED",
+      "remainingSeconds": 55
+    },
+
+    "currentState": {
+      "phase": "RED",
+      "remainingSeconds": 55
+    },
+
+    "cycle": {
+      "greenSeconds": 40,
+      "yellowSeconds": 5,
+      "redSeconds": 55
+    },
+
+    "traffic": {
+      "density": "HIGH",
+      "vehicleCount": 145,
+      "averageSpeedKmph": 11
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-BLR-004",
+    "name": "Electronic City Junction",
+    "city": "Bengaluru",
+    "area": "Electronic City",
+    "latitude": 12.8452,
+    "longitude": 77.6602,
+
+    "normalState": {
+      "phase": "GREEN",
+      "remainingSeconds": 30
+    },
+
+    "currentState": {
+      "phase": "GREEN",
+      "remainingSeconds": 30
+    },
+
+    "cycle": {
+      "greenSeconds": 35,
+      "yellowSeconds": 5,
+      "redSeconds": 45
+    },
+
+    "traffic": {
+      "density": "HIGH",
+      "vehicleCount": 118,
+      "averageSpeedKmph": 15
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  },
+
+  {
+    "id": "SIG-MYS-003",
+    "name": "Mysuru Palace Junction",
+    "city": "Mysuru",
+    "area": "Mysuru Palace",
+    "latitude": 12.3052,
+    "longitude": 76.6552,
+
+    "normalState": {
+      "phase": "GREEN",
+      "remainingSeconds": 22
+    },
+
+    "currentState": {
+      "phase": "GREEN",
+      "remainingSeconds": 22
+    },
+
+    "cycle": {
+      "greenSeconds": 30,
+      "yellowSeconds": 5,
+      "redSeconds": 35
+    },
+
+    "traffic": {
+      "density": "LOW",
+      "vehicleCount": 31,
+      "averageSpeedKmph": 34
+    },
+
+    "emergencyPriority": false,
+
+    "controller": {
+      "type": "SIMULATED",
+      "online": true
+    },
+
+    "lastUpdated": "2026-08-31T21:00:00+05:30"
+  }
+]
